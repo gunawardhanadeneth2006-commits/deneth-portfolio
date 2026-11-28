@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A.G. Deneth Mihiranga — AI/ML Engineer & Front-End Web Developer</title>
+  <meta name="description" content="Personal portfolio of A.G. Deneth Mihiranga — AI/ML Engineer, Front-End Web Developer, and Builder of privacy-first AI web tools from Galle, Sri Lanka." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            bgDark: '#09090b',
+            cardDark: '#111115',
+            accent: '#3b82f6',
+            accentSoft: '#60a5fa',
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom subtle grid & glass effects */
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      overflow-x: hidden;
+    }
+
+    .bg-grid-pattern {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    .glass-card {
+      background: rgba(18, 18, 23, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, #ffffff 0%, #a1a1aa 50%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Scroll reveal transitions */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-blue-500/30 selection:text-blue-200 bg-grid-pattern relative">
+
+  <!-- Ambient Top Radial Glow -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[720px] h-[420px] rounded-full bg-blue-600/10 blur-[130px]"></div>
+    <div class="absolute top-[45%] -right-40 w-[480px] h-[480px] rounded-full bg-indigo-500/5 blur-[130px]"></div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-50 border-b border-white/[0.07] bg-[#09090b]/80 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Monogram Logo -->
+      <a href="#top" class="flex items-center gap-1.5 text-xl font-extrabold tracking-tight text-white group">
+        <span>DM</span><span class="text-blue-500 group-hover:scale-125 transition-transform">.</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+        <a href="#about" class="hover:text-white transition-colors">About</a>
+        <a href="#education" class="hover:text-white transition-colors">Education</a>
+        <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+        <a href="#skills" class="hover:text-white transition-colors">Skills</a>
+        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-zinc-950 bg-white hover:bg-zinc-200 rounded-xl transition-all shadow-sm">
+          Hire Me
+        </a>
+        <!-- Mobile Hamburger Button -->
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl border border-white/10 bg-white/5 text-zinc-300 hover:text-white hover:bg-white/10 transition">
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/[0.07] bg-[#0c0c10]/95 backdrop-blur-xl px-4 pt-3 pb-5 space-y-2">
+      <a href="#about" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white">About</a>
+      <a href="#education" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white">Education</a>
+      <a href="#projects" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white">Projects</a>
+      <a href="#skills" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white">Skills</a>
+      <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white">Contact</a>
+      <div class="pt-2">
+        <a href="#contact" class="mobile-link block text-center w-full py-2.5 rounded-xl text-sm font-semibold text-zinc-950 bg-white hover:bg-zinc-200">Hire Me</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 md:pt-24 md:pb-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Hero Left Column -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <!-- Role Pill Badge -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-blue-500/25 bg-blue-500/10 text-blue-400 text-xs sm:text-sm font-mono font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
+            AI/ML Engineer &amp; Front-End Web Developer
+          </div>
+
+          <!-- Bold Display Heading -->
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1] text-white">
+            A.G. Deneth<br />
+            <span class="text-gradient">Mihiranga</span>
+          </h1>
+
+          <!-- Concise Bio -->
+          <p class="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            I design and build privacy-first AI web tools and intuitive, user-centric digital products. Specializing in Front-End Development, AI/ML integration, and crafting seamless web experiences.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <button onclick="openCvModal()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-zinc-950 font-semibold text-sm hover:bg-zinc-200 transition shadow-lg shadow-white/5 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              Download CV
+            </button>
+            <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/15 bg-white/[0.03] hover:bg-white/[0.08] text-white font-semibold text-sm transition">
+              Contact Me
+              <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Social Icon Links -->
+          <div class="flex items-center justify-center lg:justify-start gap-3 pt-3">
+            <!-- GitHub -->
+            <a href="https://github.com/gunawardhanadeneth2006-commits" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="p-2.5 rounded-xl border border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white hover:border-white/25 hover:bg-white/[0.07] transition">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+            </a>
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/a-g-deneth-mihiranga/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="p-2.5 rounded-xl border border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white hover:border-white/25 hover:bg-white/[0.07] transition">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </a>
+            <!-- Gravatar -->
+            <a href="https://gravatar.com/happysensationally8b219be0eb" target="_blank" rel="noopener noreferrer" aria-label="Gravatar Profile" class="p-2.5 rounded-xl border border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white hover:border-white/25 hover:bg-white/[0.07] transition">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm0 3.2a2.2 2.2 0 012.2 2.2v4.4a2.2 2.2 0 01-4.4 0V7.4A2.2 2.2 0 0112 5.2zm0 13.6a6.8 6.8 0 01-6.51-4.85 1.1 1.1 0 112.11-.62 4.6 4.6 0 008.8 0 1.1 1.1 0 112.11.62A6.8 6.8 0 0112 18.8z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Right Column: Fixed Photo Slot 1 -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-[340px] sm:max-w-[360px]">
+            <!-- Outer Ambient Glow Ring -->
+            <div class="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-blue-500/30 via-indigo-500/10 to-zinc-700/30 blur-lg opacity-75"></div>
+            
+            <!-- Portrait Card 1 -->
+            <div class="relative glass-card rounded-3xl p-3 border border-white/15 overflow-hidden">
+              <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-[#12131a] border border-white/10 flex flex-col items-center justify-center">
+                
+                <!-- ========================================================================= -->
+                <!-- [PHOTO 01 - HERO SECTION] පහත src="" ඇතුළත ඔබේ පළමු රූපයේ නම/Link එක දමන්න -->
+                <!-- ========================================================================= -->
+                <img src="photo2.png" alt="A.G. Deneth Mihiranga Portrait 1" class="w-full h-full object-contain bg-[#0d0e14]" />
+                <!-- ========================================================================= -->
+
+              </div>
+
+              <!-- Bottom Status Pill inside Hero Frame -->
+              <div class="mt-3 px-2 py-1 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                  </span>
+                  <span class="text-xs font-medium text-zinc-200">Available for work</span>
+                </div>
+                <span class="text-[11px] font-mono text-zinc-500">Galle, LK</span>
+              </div>
+            </div>
+
+            <!-- Subtle Floating Tech Badge -->
+            <div class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl glass-card border border-white/15 absolute -left-8 bottom-14 animate-float shadow-xl">
+              <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+              <span class="text-xs font-mono font-medium text-zinc-200">Privacy-First AI</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 01 · INTRODUCTION / ABOUT ME ==================== -->
+    <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/[0.06] reveal">
+      <div class="mb-10">
+        <span class="inline-block font-mono text-xs sm:text-sm text-blue-400 tracking-wider uppercase mb-2">01 · Introduction</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">About Me</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Column: Fixed Photo Slot 2 -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-[340px] glass-card rounded-3xl p-3 border border-white/12">
+            <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-[#12131a] border border-white/10 flex flex-col items-center justify-center">
+              
+              <!-- ========================================================================= -->
+              <!-- [PHOTO 02 - ABOUT SECTION] පහත src="" ඇතුළත ඔබේ දෙවන රූපයේ නම/Link එක දමන්න -->
+              <!-- ========================================================================= -->
+              <img src="photo2.png" alt="A.G. Deneth Mihiranga Portrait 2" class="w-full h-full object-contain bg-[#0d0e14]" />
+              <!-- ========================================================================= -->
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Bio & Stats -->
+        <div class="lg:col-span-7 space-y-6">
+          <h3 class="text-2xl sm:text-3xl font-bold text-white leading-snug">
+            Clean code, privacy-first AI, and thoughtful web design.
+          </h3>
+          
+          <p class="text-zinc-400 leading-relaxed text-base">
+            I'm <strong class="text-zinc-200 font-semibold">A.G. Deneth Mihiranga</strong>, an AI/ML Engineer and Front-End Web Developer based in <strong class="text-zinc-200 font-semibold">Galle, Sri Lanka</strong>. I focus on building privacy-first AI web tools, open-source utilities, and responsive full-stack web applications that solve real-world problems with clarity and speed.
+          </p>
+
+          <p class="text-zinc-400 leading-relaxed text-base">
+            From crafting bilingual e-commerce storefronts and automated business dashboards to integrating modern generative AI workflows using <span class="text-zinc-200">HTML, CSS, JavaScript, Node.js, and Python</span>, I bridge technical rigor with clean, intuitive user interfaces.
+          </p>
+
+          <!-- 3 Stat Counter Cards -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-2">
+            <div class="glass-card rounded-2xl p-4 sm:p-5 text-center sm:text-left">
+              <div class="text-2xl sm:text-3xl font-extrabold text-white">8+</div>
+              <div class="text-xs sm:text-sm text-zinc-400 mt-1">Projects Built</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 sm:p-5 text-center sm:text-left">
+              <div class="text-2xl sm:text-3xl font-extrabold text-white">4+</div>
+              <div class="text-xs sm:text-sm text-zinc-400 mt-1">Certifications</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 sm:p-5 text-center sm:text-left">
+              <div class="text-2xl sm:text-3xl font-extrabold text-white">6+</div>
+              <div class="text-xs sm:text-sm text-zinc-400 mt-1">Core Technologies</div>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button onclick="openCvModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.09] text-white text-sm font-semibold transition cursor-pointer">
+              <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              Download CV
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02 · EDUCATION ==================== -->
+    <section id="education" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/[0.06] reveal">
+      <div class="mb-12">
+        <span class="inline-block font-mono text-xs sm:text-sm text-blue-400 tracking-wider uppercase mb-2">02 · Education</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">My Education &amp; Certifications</h2>
+      </div>
+
+      <div class="relative border-l border-white/10 ml-3 sm:ml-4 space-y-6">
+        
+        <!-- Item 1 -->
+        <div class="relative pl-7 sm:pl-9">
+          <span class="absolute -left-[7px] top-6 w-3.5 h-3.5 rounded-full bg-blue-500 ring-4 ring-[#09090b]"></span>
+          <div class="glass-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold text-white">Advanced Diploma in English</h3>
+              <p class="text-sm text-zinc-400 mt-1">The Beeline Campus (Group G-26)</p>
+            </div>
+            <span class="self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-blue-500/15 text-blue-400 border border-blue-500/25">
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
+              In Progress
+            </span>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="relative pl-7 sm:pl-9">
+          <span class="absolute -left-[7px] top-6 w-3.5 h-3.5 rounded-full bg-zinc-700 ring-4 ring-[#09090b]"></span>
+          <div class="glass-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold text-white">Professional Certification in AI/ML Engineering</h3>
+              <p class="text-sm text-zinc-400 mt-1">Sri Lanka Institute of Information Technology (SLIIT)</p>
+            </div>
+            <span class="self-start sm:self-center inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              Completed
+            </span>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="relative pl-7 sm:pl-9">
+          <span class="absolute -left-[7px] top-6 w-3.5 h-3.5 rounded-full bg-zinc-700 ring-4 ring-[#09090b]"></span>
+          <div class="glass-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold text-white">CS50x: Introduction to Computer Science</h3>
+              <p class="text-sm text-zinc-400 mt-1">Harvard University</p>
+            </div>
+            <span class="self-start sm:self-center inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              Completed
+            </span>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="relative pl-7 sm:pl-9">
+          <span class="absolute -left-[7px] top-6 w-3.5 h-3.5 rounded-full bg-zinc-700 ring-4 ring-[#09090b]"></span>
+          <div class="glass-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold text-white">Web Development &amp; Programming Certification</h3>
+              <p class="text-sm text-zinc-400 mt-1">University of Moratuwa</p>
+            </div>
+            <span class="self-start sm:self-center inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              Completed
+            </span>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="relative pl-7 sm:pl-9">
+          <span class="absolute -left-[7px] top-6 w-3.5 h-3.5 rounded-full bg-zinc-700 ring-4 ring-[#09090b]"></span>
+          <div class="glass-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold text-white">Advanced Diploma in Software Engineering &amp; Business IT</h3>
+              <p class="text-sm text-zinc-400 mt-1">The Beeline Campus</p>
+            </div>
+            <span class="self-start sm:self-center inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              Completed
+            </span>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="relative pl-7 sm:pl-9">
+          <span class="absolute -left-[7px] top-6 w-3.5 h-3.5 rounded-full bg-zinc-700 ring-4 ring-[#09090b]"></span>
+          <div class="glass-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold text-white">Secondary Education</h3>
+              <p class="text-sm text-zinc-400 mt-1">St. Aloysius' College, Galle</p>
+            </div>
+            <span class="self-start sm:self-center inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              Completed
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 03 · PROJECTS ==================== -->
+    <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/[0.06] reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="inline-block font-mono text-xs sm:text-sm text-blue-400 tracking-wider uppercase mb-2">03 · Projects</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Selected Work</h2>
+        </div>
+        <a href="https://github.com/gunawardhanadeneth2006-commits" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-400 hover:text-white transition">
+          Explore GitHub
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Project 1 -->
+        <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                AI Educational Assistant
+              </span>
+              <a href="https://github.com/gunawardhanadeneth2006-commits" target="_blank" rel="noopener noreferrer" aria-label="Deneth AI Repository" class="text-zinc-400 hover:text-white transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">Deneth AI</h3>
+            <p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">
+              A sleek single-page AI educational assistant interface powered by the Gemini API with privacy-first local handling and responsive UI.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t border-white/[0.06]">
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] text-zinc-300 border border-white/[0.06]">HTML5</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] text-zinc-300 border border-white/[0.06]">CSS3</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] text-zinc-300 border border-white/[0.06]">JavaScript</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] text-zinc-300 border border-white/[0.06]">Gemini API</span>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono font-medium bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                Bilingual E-Commerce App
+              </span>
+              <a href="https://github.com/gunawardhanadeneth2006-commits" target="_blank" rel="noopener noreferrer" aria-label="JJ Products Repository" class="text-zinc-400 hover:text-white transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">JJ Products</h3>
+            <p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">
+              An animated bilingual (English/Sinhala) e-commerce web application featuring dynamic product catalogs and direct customer order workflows.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t border-white/[0.06]">
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] text-zinc-300 border border-white/[0.06]">HTML5</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] text-zinc-300 border border-white/[0.06]">CSS3</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] text-zinc-300 border border-white/[0.06]">JavaScript</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] text-zinc-300 border border-white/[0.06]">Responsive UI</span>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                Full-Stack Storefront
+              </span>
+              <a href="https://github.com/gunawardhanadeneth2006-commits" target="_blank" rel="noopener noreferrer" aria-label="TN Products Repository" class="text-zinc-400 hover:text-white transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">TN Products</h3>
+            <p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">
+              An online e-commerce storefront for home products built with Node.js backend logic and seamless WhatsApp checkout integration.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t border-white/[0.06]">
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] text-zinc-300 border border-white/[0.06]">Node.js</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] text-zinc-300 border border-white/[0.06]">JavaScript</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] text-zinc-300 border border-white/[0.06]">HTML5</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] text-zinc-300 border border-white/[0.06]">WhatsApp API</span>
+          </div>
+        </article>
+
+        <!-- Project 4 (Collapsible on toggle) -->
+        <article class="project-card extra-project glass-card rounded-2xl p-6 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                Business Management Suite
+              </span>
+              <a href="https://github.com/gunawardhanadeneth2006-commits" target="_blank" rel="noopener noreferrer" aria-label="Sunny Save & TN Manager" class="text-zinc-400 hover:text-white transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">Sunny Save &amp; TN Manager</h3>
+            <p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">
+              Custom web-based business management dashboards for inventory, sales tracking, and automated Google Sheets synchronization.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t border-white/[0.06]">
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] text-zinc-300 border border-white/[0.06]">JavaScript</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] text-zinc-300 border border-white/[0.06]">Google Sheets API</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] text-zinc-300 border border-white/[0.06]">CSS3</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] text-zinc-300 border border-white/[0.06]">Glassmorphism</span>
+          </div>
+        </article>
+
+        <!-- Project 5 -->
+        <article class="project-card extra-project glass-card rounded-2xl p-6 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono font-medium bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                Utility Web Tool
+              </span>
+              <a href="https://github.com/gunawardhanadeneth2006-commits" target="_blank" rel="noopener noreferrer" aria-label="Interactive A4 Photo Studio" class="text-zinc-400 hover:text-white transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">Interactive A4 Photo Studio</h3>
+            <p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">
+              A browser-based print layout tool that arranges multiple photos onto A4 sheets without cropping, complete with custom spacing controls.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t border-white/[0.06]">
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] text-zinc-300 border border-white/[0.06]">HTML5 Canvas</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] text-zinc-300 border border-white/[0.06]">JavaScript</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] text-zinc-300 border border-white/[0.06]">CSS3</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] text-zinc-300 border border-white/[0.06]">Privacy-First</span>
+          </div>
+        </article>
+
+        <!-- Project 6 -->
+        <article class="project-card extra-project glass-card rounded-2xl p-6 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono font-medium bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                Browser Arcade Game
+              </span>
+              <a href="https://github.com/gunawardhanadeneth2006-commits" target="_blank" rel="noopener noreferrer" aria-label="Deneth 3D Snake" class="text-zinc-400 hover:text-white transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">Deneth 3D Snake</h3>
+            <p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">
+              A 3D-styled browser and mobile-compatible arcade Snake game featuring smooth animations, touch controls, and high-score persistence.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t border-white/[0.06]">
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] text-zinc-300 border border-white/[0.06]">JavaScript</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] text-zinc-300 border border-white/[0.06]">CSS3 3D</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] text-zinc-300 border border-white/[0.06]">HTML5</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] text-zinc-300 border border-white/[0.06]">Game Dev</span>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Show Less / See More Toggle Button -->
+      <div class="mt-10 flex justify-center">
+        <button id="toggleProjectsBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/12 bg-white/[0.03] hover:bg-white/[0.08] text-sm font-medium text-zinc-300 hover:text-white transition cursor-pointer">
+          <span id="toggleProjectsText">Show fewer projects</span>
+          <svg id="toggleProjectsIcon" class="w-4 h-4 transition-transform duration-300 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 04 · TECH STACK ==================== -->
+    <section id="skills" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/[0.06] reveal">
+      <div class="mb-12">
+        <span class="inline-block font-mono text-xs sm:text-sm text-blue-400 tracking-wider uppercase mb-2">04 · Tech Stack</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Tools &amp; Technologies</h2>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+        
+        <!-- HTML5 -->
+        <div class="glass-card rounded-2xl p-4 flex flex-col items-center justify-center gap-3 text-center group">
+          <div class="w-11 h-11 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg>
+          </div>
+          <span class="text-xs sm:text-sm font-medium text-zinc-200">HTML5</span>
+        </div>
+
+        <!-- CSS3 -->
+        <div class="glass-card rounded-2xl p-4 flex flex-col items-center justify-center gap-3 text-center group">
+          <div class="w-11 h-11 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z"/></svg>
+          </div>
+          <span class="text-xs sm:text-sm font-medium text-zinc-200">CSS3</span>
+        </div>
+
+        <!-- JavaScript -->
+        <div class="glass-card rounded-2xl p-4 flex flex-col items-center justify-center gap-3 text-center group">
+          <div class="w-11 h-11 rounded-xl bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center text-yellow-400 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg>
+          </div>
+          <span class="text-xs sm:text-sm font-medium text-zinc-200">JavaScript</span>
+        </div>
+
+        <!-- Python -->
+        <div class="glass-card rounded-2xl p-4 flex flex-col items-center justify-center gap-3 text-center group">
+          <div class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.03v-2.867s-.109-3.42 3.35-3.42h5.766s3.24.052 3.24-3.148V3.202S18.28 0 11.914 0zM8.708 1.85a1.044 1.044 0 110 2.088 1.044 1.044 0 010-2.088zm3.378 22.15c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752h-5.814v-.826h8.121S24 18.211 24 12.031c0-6.18-3.403-5.96-3.403-5.96h-2.03v2.867s.109 3.42-3.35 3.42H9.451s-3.24-.052-3.24 3.148v5.292S5.72 24 12.086 24zm3.206-1.85a1.044 1.044 0 110-2.088 1.044 1.044 0 010 2.088z"/></svg>
+          </div>
+          <span class="text-xs sm:text-sm font-medium text-zinc-200">Python</span>
+        </div>
+
+        <!-- Node.js -->
+        <div class="glass-card rounded-2xl p-4 flex flex-col items-center justify-center gap-3 text-center group">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M11.998 24c-.321 0-.641-.084-.922-.247l-2.936-1.737c-.438-.245-.224-.332-.08-.383.585-.203.703-.25 1.328-.604.065-.037.151-.023.218.017l2.256 1.339c.082.045.197.045.272 0l8.795-5.076c.082-.047.134-.141.134-.238V6.921c0-.099-.053-.192-.137-.242l-8.791-5.072c-.081-.047-.189-.047-.271 0L3.075 6.68C2.99 6.729 2.936 6.825 2.936 6.921v10.15c0 .097.054.189.139.235l2.409 1.392c1.307.654 2.108-.116 2.108-.89V7.787c0-.142.114-.253.256-.253h1.115c.139 0 .255.112.255.253v10.021c0 1.745-.95 2.745-2.604 2.745-.508 0-.909 0-2.026-.551L2.28 18.675c-.57-.329-.922-.945-.922-1.604V6.921c0-.659.353-1.275.922-1.603l8.795-5.082c.557-.315 1.296-.315 1.848 0l8.794 5.082c.57.329.924.944.924 1.603v10.15c0 .659-.354 1.273-.924 1.604l-8.794 5.078c-.28.163-.6.247-.925.247z"/></svg>
+          </div>
+          <span class="text-xs sm:text-sm font-medium text-zinc-200">Node.js</span>
+        </div>
+
+        <!-- React -->
+        <div class="glass-card rounded-2xl p-4 flex flex-col items-center justify-center gap-3 text-center group">
+          <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 10.11c1.03 0 1.87.84 1.87 1.89 0 1-.84 1.85-1.87 1.85S10.13 13 10.13 12c0-1.05.84-1.89 1.87-1.89M7.37 20c.63.38 2.01-.2 3.6-1.7-.52-.59-1.03-1.23-1.51-1.9a22.7 22.7 0 0 1-2.4-.36c-.51 2.14-.32 3.61.31 3.96m.71-5.74l-.29-.51c-.11.29-.22.58-.29.86.27.06.57.11.88.16l-.3-.51m6.54-.76l.81-1.5-.81-1.5c-.3-.53-.62-1-.91-1.47C13.17 9 12.6 9 12 9c-.6 0-1.17 0-1.71.03-.29.47-.61.94-.91 1.47L8.57 12l.81 1.5c.3.53.62 1 .91 1.47.54.03 1.11.03 1.71.03.6 0 1.17 0 1.71-.03.29-.47.61-.94.91-1.47M12 6.78c-.19.22-.39.45-.59.72h1.18c-.2-.27-.4-.5-.59-.72m0 10.44c.19-.22.39-.45.59-.72h-1.18c.2.27.4.5.59.72M16.62 4c-.62-.38-2 .2-3.59 1.7.52.59 1.03 1.23 1.51 1.9.82.08 1.63.2 2.4.36.51-2.14.32-3.61-.32-3.96m-.7 5.74l.29.51c.11-.29.22-.58.29-.86-.27-.06-.57-.11-.88-.16l.3.51m1.45-7.05c1.47.84 1.63 3.05 1.01 5.63 2.54.75 4.37 1.99 4.37 3.68 0 1.69-1.83 2.93-4.37 3.68.62 2.58.46 4.79-1.01 5.63-1.46.84-3.45-.12-5.37-1.95-1.92 1.83-3.91 2.79-5.38 1.95-1.46-.84-1.62-3.05-1-5.63-2.54-.75-4.37-1.99-4.37-3.68 0-1.69 1.83-2.93 4.37-3.68-.62-2.58-.46-4.79 1-5.63 1.47-.84 3.46.12 5.38 1.95 1.92-1.83 3.91-2.79 5.37-1.95z"/></svg>
+          </div>
+          <span class="text-xs sm:text-sm font-medium text-zinc-200">React</span>
+        </div>
+
+        <!-- Tailwind CSS -->
+        <div class="glass-card rounded-2xl p-4 flex flex-col items-center justify-center gap-3 text-center group">
+          <div class="w-11 h-11 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-400 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z"/></svg>
+          </div>
+          <span class="text-xs sm:text-sm font-medium text-zinc-200">Tailwind CSS</span>
+        </div>
+
+        <!-- Git & GitHub -->
+        <div class="glass-card rounded-2xl p-4 flex flex-col items-center justify-center gap-3 text-center group">
+          <div class="w-11 h-11 rounded-xl bg-zinc-500/10 border border-zinc-500/20 flex items-center justify-center text-zinc-200 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.6-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.18.387-.316.605-.406V8.835c-.217-.091-.424-.222-.6-.401-.545-.545-.676-1.342-.396-2.009L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.187"/></svg>
+          </div>
+          <span class="text-xs sm:text-sm font-medium text-zinc-200">Git &amp; GitHub</span>
+        </div>
+
+        <!-- Gemini AI API -->
+        <div class="glass-card rounded-2xl p-4 flex flex-col items-center justify-center gap-3 text-center group">
+          <div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c.5 4.5 4.5 8.5 9 9-4.5.5-8.5 4.5-9 9-.5-4.5-4.5-8.5-9-9 4.5-.5 8.5-4.5 9-9z" />
+            </svg>
+          </div>
+          <span class="text-xs sm:text-sm font-medium text-zinc-200">Gemini AI API</span>
+        </div>
+
+        <!-- REST APIs -->
+        <div class="glass-card rounded-2xl p-4 flex flex-col items-center justify-center gap-3 text-center group">
+          <div class="w-11 h-11 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <span class="text-xs sm:text-sm font-medium text-zinc-200">REST APIs</span>
+        </div>
+
+        <!-- Google Sheets API -->
+        <div class="glass-card rounded-2xl p-4 flex flex-col items-center justify-center gap-3 text-center group">
+          <div class="w-11 h-11 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center justify-center text-green-400 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <span class="text-xs sm:text-sm font-medium text-zinc-200">Sheets API</span>
+        </div>
+
+        <!-- Responsive UI/UX -->
+        <div class="glass-card rounded-2xl p-4 flex flex-col items-center justify-center gap-3 text-center group">
+          <div class="w-11 h-11 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center text-pink-400 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <span class="text-xs sm:text-sm font-medium text-zinc-200">Responsive UI/UX</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 05 · CONTACT ==================== -->
+    <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/[0.06] reveal">
+      <div class="mb-12">
+        <span class="inline-block font-mono text-xs sm:text-sm text-blue-400 tracking-wider uppercase mb-2">05 · Contact</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Let's work together.</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        
+        <!-- Left Column: Info & Direct Links -->
+        <div class="lg:col-span-5 space-y-6">
+          <p class="text-zinc-400 leading-relaxed text-base">
+            Have an AI project, web application, or front-end collaboration in mind? Feel free to reach out—I'm always excited to build clean, privacy-focused digital products.
+          </p>
+
+          <!-- Location Badge -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl glass-card text-sm text-zinc-300">
+            <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>Galle, Sri Lanka</span>
+          </div>
+
+          <!-- Direct Social Cards -->
+          <div class="space-y-3 pt-2">
+            <a href="https://www.linkedin.com/in/a-g-deneth-mihiranga/" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 flex items-center justify-between group">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" /></svg>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold text-white group-hover:text-blue-400 transition">LinkedIn</div>
+                  <div class="text-xs text-zinc-500">in/a-g-deneth-mihiranga</div>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+            </a>
+
+            <a href="https://github.com/gunawardhanadeneth2006-commits" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 flex items-center justify-between group">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-zinc-200">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" /></svg>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold text-white group-hover:text-blue-400 transition">GitHub</div>
+                  <div class="text-xs text-zinc-500">@gunawardhanadeneth2006-commits</div>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+            </a>
+
+            <a href="https://gravatar.com/happysensationally8b219be0eb" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 flex items-center justify-between group">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm0 3.2a2.2 2.2 0 012.2 2.2v4.4a2.2 2.2 0 01-4.4 0V7.4A2.2 2.2 0 0112 5.2zm0 13.6a6.8 6.8 0 01-6.51-4.85 1.1 1.1 0 112.11-.62 4.6 4.6 0 008.8 0 1.1 1.1 0 112.11.62A6.8 6.8 0 0112 18.8z" /></svg>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold text-white group-hover:text-blue-400 transition">Gravatar</div>
+                  <div class="text-xs text-zinc-500">Verified Developer Profile</div>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Dark Contact Form -->
+        <div class="lg:col-span-7">
+          <form id="contactForm" class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="senderName" class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Name</label>
+                <input id="senderName" name="name" type="text" required placeholder="Your Name" class="w-full px-4 py-3 rounded-xl bg-[#09090b]/80 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-blue-500/60 transition" />
+              </div>
+              <div>
+                <label for="senderEmail" class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Email</label>
+                <input id="senderEmail" name="email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-[#09090b]/80 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-blue-500/60 transition" />
+              </div>
+            </div>
+
+            <div>
+              <label for="senderMessage" class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Message</label>
+              <textarea id="senderMessage" name="message" rows="4" required placeholder="Tell me about your project or inquiry..." class="w-full px-4 py-3 rounded-xl bg-[#09090b]/80 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-blue-500/60 transition resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white text-zinc-950 font-semibold text-sm hover:bg-zinc-200 transition cursor-pointer">
+              <span>Send Message</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-white/[0.07] bg-[#070709] py-10 relative z-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <a href="#top" class="text-xl font-extrabold tracking-tight text-white">
+        DM<span class="text-blue-500">.</span>
+      </a>
+
+      <p class="text-xs sm:text-sm text-zinc-500 text-center">
+        &copy; 2026 A.G. Deneth Mihiranga. All rights reserved.
+      </p>
+
+      <div class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.02]">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        <span class="text-xs font-medium text-zinc-300">Available for work</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CV MODAL (Printable Resume Preview) ==================== -->
+  <div id="cvModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-card border border-white/15 rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl">
+      <div class="flex items-start justify-between gap-4 pb-5 border-b border-white/10">
+        <div>
+          <span class="text-xs font-mono text-blue-400 uppercase tracking-wider">Curriculum Vitae</span>
+          <h3 class="text-2xl font-bold text-white mt-1">A.G. Deneth Mihiranga</h3>
+          <p class="text-sm text-zinc-400">AI/ML Engineer &amp; Front-End Web Developer · Galle, Sri Lanka</p>
+        </div>
+        <button onclick="closeCvModal()" aria-label="Close Modal" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div class="py-5 space-y-5 text-sm text-zinc-300">
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-1.5">Professional Summary</h4>
+          <p class="leading-relaxed text-zinc-300">
+            AI/ML Engineer and Front-End Web Developer specializing in privacy-first AI web tools, responsive web applications, and automated business dashboards. Experienced with HTML5, CSS3, JavaScript, Python, Node.js, React, and Gemini AI integrations.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-2">Education &amp; Certifications</h4>
+          <ul class="space-y-1.5 text-zinc-300 list-disc list-inside">
+            <li><strong>Advanced Diploma in English</strong> — The Beeline Campus (In Progress)</li>
+            <li><strong>Professional Certification in AI/ML Engineering</strong> — SLIIT</li>
+            <li><strong>CS50x: Introduction to Computer Science</strong> — Harvard University</li>
+            <li><strong>Web Development &amp; Programming Certification</strong> — University of Moratuwa</li>
+            <li><strong>Advanced Diploma in Software Engineering &amp; Business IT</strong> — The Beeline Campus</li>
+            <li><strong>Secondary Education</strong> — St. Aloysius' College, Galle</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-2">Key Projects</h4>
+          <ul class="space-y-1.5 text-zinc-300 list-disc list-inside">
+            <li><strong>Deneth AI:</strong> Privacy-first AI educational assistant powered by Gemini API.</li>
+            <li><strong>JJ Products &amp; TN Products:</strong> Bilingual &amp; full-stack e-commerce web applications.</li>
+            <li><strong>Sunny Save &amp; TN Manager:</strong> Inventory &amp; Google Sheets synced business dashboards.</li>
+            <li><strong>Interactive A4 Photo Studio:</strong> Uncropped browser-based A4 photo print layout utility.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-end gap-3">
+        <button onclick="closeCvModal()" class="px-4 py-2.5 rounded-xl border border-white/15 text-xs font-semibold text-zinc-300 hover:text-white transition cursor-pointer">
+          Close
+        </button>
+        <button onclick="window.print()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-zinc-950 text-xs font-semibold hover:bg-zinc-200 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
+          Print / Save as PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="glass-card border border-emerald-500/30 bg-[#101614]/95 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+      <span id="toastMessage" class="text-sm font-medium text-white">Action completed!</span>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    // 1. Toast Notification Helper
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toastMessage');
+      toastMessage.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+      }, 3200);
+    }
+
+    // 2. Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // 3. Projects Expand / Collapse Toggle
+    const toggleProjectsBtn = document.getElementById('toggleProjectsBtn');
+    const toggleProjectsText = document.getElementById('toggleProjectsText');
+    const toggleProjectsIcon = document.getElementById('toggleProjectsIcon');
+    const extraProjects = document.querySelectorAll('.extra-project');
+    let projectsExpanded = true;
+
+    toggleProjectsBtn.addEventListener('click', () => {
+      projectsExpanded = !projectsExpanded;
+      extraProjects.forEach(card => {
+        card.classList.toggle('hidden', !projectsExpanded);
+      });
+      toggleProjectsText.textContent = projectsExpanded ? 'Show fewer projects' : 'See more projects';
+      toggleProjectsIcon.classList.toggle('rotate-180', projectsExpanded);
+    });
+
+    // 4. CV Modal Controls
+    const cvModal = document.getElementById('cvModal');
+    function openCvModal() {
+      cvModal.classList.remove('hidden');
+      cvModal.classList.add('flex');
+    }
+    function closeCvModal() {
+      cvModal.classList.add('hidden');
+      cvModal.classList.remove('flex');
+    }
+    cvModal.addEventListener('click', (e) => {
+      if (e.target === cvModal) closeCvModal();
+    });
+
+    // 5. Contact Form Submission
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      showToast(`Thanks ${name || 'for reaching out'}! Your message has been sent.`);
+      contactForm.reset();
+    });
+
+    // 6. Smooth Scroll Reveal Observer
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>
