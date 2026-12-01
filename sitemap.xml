@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org"
-        xmlns:image="http://google.com">
+<urlset xmlns="http://www.sitemaps.org"
+        xmlns:image="http://www.google.com">
   <url>
-    <loc>https://vercel.app</loc>
+    <loc>https://deneth-portfolio.vercel.app/</loc>
     <image:image>
-      <image:loc>https://vercel.appphoto2.png</image:loc>
+      <image:loc>https://deneth-portfolio.vercel.app/photo2.png</image:loc>
       <image:title>A.G. Deneth Mihiranga - AI/ML Engineer and Front-End Systems Developer</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://vercel.appphoto1.jpg</image:loc>
+      <image:loc>https://deneth-portfolio.vercel.app/photo1.jpg</image:loc>
       <image:title>A.G. Deneth Mihiranga - Front-End Systems Developer</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://vercel.appphoto3.png</image:loc>
+      <image:loc>deneth-portfolio.vercel.app/photo3.png</image:loc>
       <image:title>A.G. Deneth Mihiranga - Technical Writer</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://vercel.appphoto4.jpg</image:loc>
+      <image:loc>deneth-portfolio.vercel.app/photo4.jpg</image:loc>
       <image:title>A.G. Deneth Mihiranga - Sri Lanka</image:title>
     </image:image>
   </url>
