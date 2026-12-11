@@ -156,6 +156,15 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #3f3f46;
     }
+        /* Fix mobile scroll-reveal visibility on small phone viewports */
+    @media (max-width: 768px) {
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        visibility: visible !important;
+      }
+    }
+
   </style>
   
 
